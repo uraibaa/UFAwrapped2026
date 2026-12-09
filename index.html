@@ -288,7 +288,7 @@ function card(p){
 
 function show(p,push){
  cur=p;
- $('#cardslot').innerHTML=card(p)+`<div class="under"><div class="row"><button class="btn" id="save">Save to gallery</button><button class="btn alt" id="rand">Someone else</button></div><p class="note" id="savemsg" aria-live="polite"></p>${p.pending>0?`<div class="nudge">Psst, ${esc(p.n)}: you have <b>MVR ${esc(p.pending.toFixed(2))}</b> pending on the field fees. No rush, but the turf doesn&#39;t pay for itself — <a href="https://ammmsl.github.io/UFApayPLS/">check your balance</a>.</div>`:''}</div>`;
+ $('#cardslot').innerHTML=card(p)+`<div class="under"><div class="row"><button class="btn" id="save">Save to gallery</button><button class="btn alt" id="rand">Someone else</button></div><p class="note" id="savemsg" aria-live="polite"></p>${p.pending>0?`<div class="nudge">Psst, ${esc(p.n)}: you have <b>MVR ${esc(p.pending.toFixed(2))}</b> pending on the field fees. No rush, but the turf doesn&#39;t pay for itself — <a href="https://ammmsl.github.io/UFApayPLS/?user=${encodeURIComponent(p.n)}">check your balance</a>.</div>`:''}</div>`;
  $('#save').onclick=save; $('#rand').onclick=()=>{const a=D.players;show(a[Math.floor(Math.random()*a.length)],true)};
  const t=dayType(p),b=badge(p);
  $('#you').hidden=false;
