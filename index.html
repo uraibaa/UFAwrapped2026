@@ -279,7 +279,7 @@ function card(p){
  <div class="hd"><img src="ufa.png" alt="UFA"><span class="yr">2026 WRAPPED</span></div>
  <div class="nm">${esc(p.n)}</div>
  <div class="no">${esc(p.s)}</div>
- <div class="nol">sessions · #${esc(p.rank)} in attendance</div>
+ <div class="nol">${p.wa?'sign-ups on the WhatsApp lists':'sessions · #'+esc(p.rank)+' in attendance'}</div>
  <div class="word">${esc(p.word.toUpperCase())}</div>
  <div class="grid">${st('#1 TEAMMATE',mate[0],mate[1])}${st('FRISBEE TWIN',p.duo||'—',p.duoN?p.duoN+' sessions together':'')}${st('IRON STREAK',p.streak+' in a row','sessions without a miss')}${st('TUE OR FRI',t[0],t[1])}${st('SIGN-UP SPEED',spd[0],spd[1])}${st('CHAT PERSONA',p.persona.replace(/^The /,''),p.msgs+' messages'+(p.emoji?' · '+p.emoji:''))}</div>
  <div class="ft"><span>${esc(b[0])}</span><span>@frisbee.mv</span></div>
@@ -296,7 +296,7 @@ function show(p,push){
  $('#youl').textContent='Your word for 2026 is "'+p.word+'". '+p.wordWhy;
  const sc=p.s25?((p.s>=p.s25?'+':'')+(p.s-p.s25)+' vs 2025 ('+p.s25+')'):'not on the 2025 records';
  const items=[
-  ['ATTENDANCE',p.s+' sessions','#'+p.rank+' of '+D.total+' players this year. '+sc+'.'],
+  p.wa?['SIGN-UPS',p.s+' sessions','Counted from the WhatsApp sign-up lists for sessions that went ahead, since you\u2019re not in the payment records.']:['ATTENDANCE',p.s+' sessions','#'+p.rank+' of '+D.total+' players this year. '+sc+'.'],
   ['#1 TEAMMATE',p.mate||'Free agent',p.mate?'On the same team '+p.mateN+' times across the '+D.group.nteams+' sessions where teams were picked in the chat.':'You weren’t on any of the '+D.group.nteams+' team splits posted in the chat.'],
   ['FRISBEE TWIN',p.duo||'—',p.duo?'You two were at '+p.duoN+' of the same sessions.':''],
   ['IRON STREAK',p.streak+' in a row','Your longest run of sessions without missing one.'],
@@ -325,7 +325,7 @@ async function save(){
 
 function find(q){q=q.trim().toLowerCase();if(!q)return[];return D.players.filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>(b.n.toLowerCase().startsWith(q))-(a.n.toLowerCase().startsWith(q))||b.s-a.s).slice(0,6)}
 function sug(){const r=find($('#q').value),s=$('#sug');if(!r.length){s.hidden=true;return}
- s.innerHTML=r.map(p=>`<button type="button" data-n="${esc(slug(p.n))}">${esc(p.n)}<small>${esc(p.s)} sessions</small></button>`).join('');s.hidden=false}
+ s.innerHTML=r.map(p=>`<button type="button" data-n="${esc(slug(p.n))}">${esc(p.n)}<small>${esc(p.s)} ${p.wa?'sign-ups':'sessions'}</small></button>`).join('');s.hidden=false}
 
 function group(){
  const G=D.group,Y=G.years;
